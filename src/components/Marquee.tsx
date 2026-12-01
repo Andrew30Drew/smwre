@@ -1,11 +1,9 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
 import { Coffee } from "lucide-react";
 import { MARQUEE_ITEMS } from "@/data/site";
 
 export function Marquee() {
-  const prefersReducedMotion = useReducedMotion();
   const items = [...MARQUEE_ITEMS, ...MARQUEE_ITEMS];
 
   return (
@@ -13,15 +11,7 @@ export function Marquee() {
       aria-label="SMWRE Coffee highlights"
       className="relative -rotate-2 overflow-hidden bg-primary py-5 text-primary-foreground shadow-xl"
     >
-      <motion.div
-        className="flex w-max gap-10"
-        animate={prefersReducedMotion ? undefined : { x: ["0%", "-50%"] }}
-        transition={{
-          duration: 30,
-          repeat: Infinity,
-          ease: "linear",
-        }}
-      >
+      <div className="animate-marquee flex w-max gap-10">
         {items.map((item, idx) => (
           <span
             key={`${item}-${idx}`}
@@ -34,8 +24,7 @@ export function Marquee() {
             />
           </span>
         ))}
-      </motion.div>
+      </div>
     </div>
   );
 }
-

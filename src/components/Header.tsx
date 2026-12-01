@@ -28,7 +28,7 @@ export function Header() {
         className={cn(
           "mx-auto flex max-w-7xl items-center justify-between rounded-full px-4 py-2.5 transition-all duration-500 md:px-6",
           scrolled
-            ? "bg-card/80 shadow-[0_10px_40px_-15px_oklch(0.3_0.035_55/0.35)] ring-1 ring-border backdrop-blur-xl"
+            ? "bg-card/95 shadow-[0_10px_40px_-15px_oklch(0.3_0.035_55/0.35)] ring-1 ring-border md:bg-card/80 md:backdrop-blur-xl"
             : "bg-transparent"
         )}
       >
@@ -90,7 +90,7 @@ export function Header() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -12 }}
             transition={{ duration: 0.25, ease: "easeOut" }}
-            className="mx-auto mt-2 flex max-w-7xl flex-col gap-1 rounded-3xl bg-card/95 p-3 ring-1 ring-border backdrop-blur-xl md:hidden"
+            className="mx-auto mt-2 flex max-w-7xl flex-col gap-1 rounded-3xl bg-card/98 p-3 shadow-xl ring-1 ring-border md:hidden"
           >
             {SITE_CONFIG.nav.map((item) => (
               <a

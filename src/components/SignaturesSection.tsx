@@ -19,7 +19,7 @@ function SignatureCard({ drink }: SignatureCardProps) {
       )}
     >
       <div className="relative z-10 flex items-start justify-between text-[oklch(0.25_0.03_55)]">
-        <span className="rounded-full bg-white/60 px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.25em] backdrop-blur">
+        <span className="rounded-full bg-white/80 px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.25em] md:bg-white/60 md:backdrop-blur">
           {drink.note}
         </span>
         <span className="font-serif text-4xl italic opacity-40 md:text-5xl">
@@ -33,7 +33,7 @@ function SignatureCard({ drink }: SignatureCardProps) {
           alt={drink.alt}
           fill
           sizes="(max-width: 640px) 78vw, 360px"
-          className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
+          className="object-cover object-center transition-transform duration-700 ease-out md:group-hover:scale-105"
         />
       </div>
 
@@ -86,7 +86,7 @@ export function SignaturesSection() {
     <section
       id="signatures"
       ref={sectionRef}
-      className="relative h-[420vh] scroll-mt-0"
+      className="relative h-[340vh] scroll-mt-0 md:h-[420vh]"
     >
       <div className="sticky top-0 flex h-[100svh] flex-col justify-center overflow-hidden">
         <div className="mx-auto mb-6 flex w-full max-w-7xl items-end justify-between gap-6 px-6 md:mb-10">
@@ -109,7 +109,7 @@ export function SignaturesSection() {
         <motion.div
           ref={trackRef}
           style={{ x }}
-          className="flex w-max gap-4 px-6 md:gap-6 md:px-[max(1.5rem,calc((100vw-80rem)/2+1.5rem))]"
+          className="flex w-max gap-4 px-6 will-change-transform md:gap-6 md:px-[max(1.5rem,calc((100vw-80rem)/2+1.5rem))]"
         >
           {SIGNATURE_DRINKS.map((drink) => (
             <SignatureCard key={drink.id} drink={drink} />
@@ -120,7 +120,7 @@ export function SignaturesSection() {
           <div className="h-px w-full bg-border">
             <motion.div
               style={{ scaleX: scrollYProgress }}
-              className="h-px origin-left bg-foreground"
+              className="h-px origin-left bg-foreground will-change-transform"
             />
           </div>
         </div>

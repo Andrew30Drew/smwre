@@ -9,8 +9,13 @@ export function SmoothScrollProvider({
   children: React.ReactNode;
 }) {
   useEffect(() => {
-    const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-    if (mediaQuery.matches) {
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+    const isFinePointer = window.matchMedia("(pointer: fine)").matches;
+
+    // Let touch/mobile devices use native compositor-thread momentum scrolling
+    if (prefersReducedMotion || !isFinePointer) {
       return;
     }
 
@@ -18,7 +23,6 @@ export function SmoothScrollProvider({
       duration: 1.15,
       easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
-      touchMultiplier: 1.5,
     });
 
     let rafId: number;
@@ -37,4 +41,3 @@ export function SmoothScrollProvider({
 
   return <>{children}</>;
 }
-

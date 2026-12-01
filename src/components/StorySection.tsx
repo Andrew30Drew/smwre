@@ -9,11 +9,13 @@ import {
   useTransform,
 } from "framer-motion";
 import { STORY_STATS } from "@/data/site";
+import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { Reveal } from "./Reveal";
 
 export function StorySection() {
   const sectionRef = useRef<HTMLElement | null>(null);
   const prefersReducedMotion = useReducedMotion();
+  const isDesktop = useMediaQuery("(min-width: 768px)");
 
   const { scrollYProgress } = useScroll({
     target: sectionRef,
@@ -26,6 +28,8 @@ export function StorySection() {
     [0, 0.4],
     ["inset(18% 12% round 2rem)", "inset(0% 0% round 2rem)"]
   );
+
+  const enableScrollEffects = !prefersReducedMotion && isDesktop;
 
   return (
     <section
@@ -48,15 +52,15 @@ export function StorySection() {
 
         <motion.div
           style={
-            prefersReducedMotion
-              ? { clipPath: "inset(0% 0% round 2rem)" }
-              : { clipPath }
+            enableScrollEffects
+              ? { clipPath }
+              : { clipPath: "inset(0% 0% round 2rem)" }
           }
-          className="relative mt-16 aspect-[16/10] overflow-hidden md:aspect-[16/8]"
+          className="relative mt-16 aspect-[16/10] overflow-hidden rounded-[2rem] md:aspect-[16/8]"
         >
           <motion.div
-            style={prefersReducedMotion ? undefined : { y: parallaxY }}
-            className="absolute inset-0 h-[124%] w-full -translate-y-[12%]"
+            style={enableScrollEffects ? { y: parallaxY } : undefined}
+            className="absolute inset-0 h-full w-full md:h-[124%] md:-translate-y-[12%] md:will-change-transform"
           >
             <Image
               src="/images/smwre-cafe-interior.jpg"
@@ -92,4 +96,3 @@ export function StorySection() {
     </section>
   );
 }
-
