@@ -9,13 +9,13 @@ export function SmoothScrollProvider({
   children: React.ReactNode;
 }) {
   useEffect(() => {
-    const prefersReducedMotion = window.matchMedia(
+    const prefersReduced = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches;
-    const isFinePointer = window.matchMedia("(pointer: fine)").matches;
+    const isTouchDevice = window.matchMedia("(pointer: coarse)").matches;
 
-    // Let touch/mobile devices use native compositor-thread momentum scrolling
-    if (prefersReducedMotion || !isFinePointer) {
+    // Let touch devices use native hardware-accelerated momentum scrolling
+    if (prefersReduced || isTouchDevice) {
       return;
     }
 

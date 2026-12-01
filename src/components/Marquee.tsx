@@ -11,7 +11,7 @@ export function Marquee() {
       aria-label="SMWRE Coffee highlights"
       className="relative -rotate-2 overflow-hidden bg-primary py-5 text-primary-foreground shadow-xl"
     >
-      <div className="animate-marquee flex w-max gap-10">
+      <div className="animate-marquee flex w-max gap-10 will-change-transform">
         {items.map((item, idx) => (
           <span
             key={`${item}-${idx}`}

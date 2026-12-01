@@ -51,7 +51,7 @@ export function PupSection() {
                   repeat: Infinity,
                   ease: "easeInOut",
                 }}
-                className="relative aspect-square w-full overflow-hidden rounded-2xl bg-secondary/40"
+                className="relative aspect-square w-full overflow-hidden rounded-2xl bg-secondary/40 will-change-transform"
               >
                 <Image
                   src="/images/smwre-pup-mascot.jpg"

@@ -90,7 +90,7 @@ export function Header() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -12 }}
             transition={{ duration: 0.25, ease: "easeOut" }}
-            className="mx-auto mt-2 flex max-w-7xl flex-col gap-1 rounded-3xl bg-card/98 p-3 shadow-xl ring-1 ring-border md:hidden"
+            className="mx-auto mt-2 flex max-w-7xl flex-col gap-1 rounded-3xl bg-card/95 p-3 ring-1 ring-border md:hidden"
           >
             {SITE_CONFIG.nav.map((item) => (
               <a

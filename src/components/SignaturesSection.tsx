@@ -33,7 +33,7 @@ function SignatureCard({ drink }: SignatureCardProps) {
           alt={drink.alt}
           fill
           sizes="(max-width: 640px) 78vw, 360px"
-          className="object-cover object-center transition-transform duration-700 ease-out md:group-hover:scale-105"
+          className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
         />
       </div>
 
@@ -86,7 +86,7 @@ export function SignaturesSection() {
     <section
       id="signatures"
       ref={sectionRef}
-      className="relative h-[340vh] scroll-mt-0 md:h-[420vh]"
+      className="relative h-[420vh] scroll-mt-0"
     >
       <div className="sticky top-0 flex h-[100svh] flex-col justify-center overflow-hidden">
         <div className="mx-auto mb-6 flex w-full max-w-7xl items-end justify-between gap-6 px-6 md:mb-10">

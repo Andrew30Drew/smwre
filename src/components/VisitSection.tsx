@@ -61,7 +61,7 @@ export function VisitSection() {
                   href={href}
                   target={isPhone ? undefined : "_blank"}
                   rel={isPhone ? undefined : "noreferrer"}
-                  className="group flex cursor-pointer items-center gap-4 rounded-2xl bg-card/70 p-4 ring-1 ring-border backdrop-blur transition-all hover:bg-card hover:ring-accent"
+                  className="group flex cursor-pointer items-center gap-4 rounded-2xl bg-card/90 p-4 ring-1 ring-border transition-all hover:bg-card hover:ring-accent md:bg-card/70 md:backdrop-blur"
                 >
                   <span className="grid size-11 place-items-center rounded-full bg-secondary">
                     <Icon className="size-5" aria-hidden="true" />
@@ -109,7 +109,7 @@ export function VisitSection() {
               repeat: Infinity,
               ease: "easeInOut",
             }}
-            className="absolute -bottom-10 -left-6 aspect-square w-36 overflow-hidden rounded-full shadow-2xl ring-8 ring-background md:w-44"
+            className="absolute -bottom-10 -left-6 aspect-square w-36 overflow-hidden rounded-full shadow-2xl ring-8 ring-background will-change-transform md:w-44"
           >
             <Image
               src="/images/smwre-pup-mascot.jpg"

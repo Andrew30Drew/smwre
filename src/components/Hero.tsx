@@ -12,15 +12,12 @@ import {
 import { ArrowDown, Star } from "lucide-react";
 import { GOOGLE_RATING } from "@/data/reviews";
 import { SITE_CONFIG } from "@/data/site";
-import { useMediaQuery } from "@/hooks/useMediaQuery";
 
 const EASE_EDITORIAL: [number, number, number, number] = [0.22, 1, 0.36, 1];
 const HERO_WORDS = ["Pause.", "Sip.", "Stay."] as const;
 
 export function Hero() {
   const prefersReducedMotion = useReducedMotion();
-  const isDesktop = useMediaQuery("(min-width: 768px)");
-  const isFinePointer = useMediaQuery("(pointer: fine)");
 
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
@@ -39,26 +36,22 @@ export function Hero() {
   const imageParallaxY = useTransform(scrollY, [0, 800], [0, 180]);
   const copyParallaxY = useTransform(scrollY, [0, 800], [0, -120]);
 
-  const enableParallax = !prefersReducedMotion && isDesktop;
-  const enableTilt = !prefersReducedMotion && isFinePointer;
-
-  const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
-    if (!enableTilt) return;
+  const handlePointerMove = (e: React.PointerEvent<HTMLElement>) => {
+    if (prefersReducedMotion || e.pointerType === "touch") return;
     const rect = e.currentTarget.getBoundingClientRect();
     mouseX.set((e.clientX - rect.left) / rect.width - 0.5);
     mouseY.set((e.clientY - rect.top) / rect.height - 0.5);
   };
 
-  const handleMouseLeave = () => {
-    if (!enableTilt) return;
+  const handlePointerLeave = () => {
     mouseX.set(0);
     mouseY.set(0);
   };
 
   return (
     <section
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
+      onPointerMove={handlePointerMove}
+      onPointerLeave={handlePointerLeave}
       className="relative min-h-[100svh] overflow-hidden"
     >
       {/* Ambient background radials and subtle architectural grid */}
@@ -71,16 +64,13 @@ export function Hero() {
       <div className="relative mx-auto grid min-h-[100svh] max-w-7xl items-center gap-6 px-6 pt-28 pb-16 lg:grid-cols-[1.1fr_1fr]">
         {/* Editorial Typography Column */}
         <motion.div
-          style={enableParallax ? { y: copyParallaxY } : undefined}
-          className="relative z-10 space-y-8"
+          style={prefersReducedMotion ? undefined : { y: copyParallaxY }}
+          className="relative z-10 space-y-8 will-change-transform"
         >
           <motion.p
-            initial={prefersReducedMotion ? false : { y: 12, opacity: 0 }}
+            initial={prefersReducedMotion ? false : { y: 16, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
-            transition={{
-              duration: isDesktop ? 0.8 : 0.5,
-              ease: EASE_EDITORIAL,
-            }}
+            transition={{ duration: 0.8, ease: EASE_EDITORIAL }}
             className="inline-flex items-center gap-2 rounded-full bg-card/90 px-4 py-2 font-mono text-[11px] uppercase tracking-[0.25em] ring-1 ring-border md:bg-card/70 md:backdrop-blur"
           >
             <span className="size-1.5 rounded-full bg-accent" />
@@ -99,14 +89,12 @@ export function Hero() {
                   initial={
                     prefersReducedMotion
                       ? false
-                      : isDesktop
-                        ? { y: 40, rotateX: -35, opacity: 0 }
-                        : { y: 20, opacity: 0 }
+                      : { y: 40, rotateX: -35, opacity: 0 }
                   }
                   animate={{ y: 0, rotateX: 0, opacity: 1 }}
                   transition={{
-                    duration: isDesktop ? 1.1 : 0.6,
-                    delay: (isDesktop ? 0.15 : 0.08) + index * 0.09,
+                    duration: 1.1,
+                    delay: 0.15 + index * 0.12,
                     ease: EASE_EDITORIAL,
                   }}
                 >
@@ -117,13 +105,9 @@ export function Hero() {
           </h1>
 
           <motion.p
-            initial={prefersReducedMotion ? false : { y: 16, opacity: 0 }}
+            initial={prefersReducedMotion ? false : { y: 20, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
-            transition={{
-              duration: isDesktop ? 0.9 : 0.55,
-              delay: isDesktop ? 0.5 : 0.3,
-              ease: EASE_EDITORIAL,
-            }}
+            transition={{ duration: 0.9, delay: 0.5, ease: EASE_EDITORIAL }}
             className="max-w-md text-lg text-muted-foreground"
           >
             Specialty coffee and Korean-inspired signature drinks, poured in a
@@ -131,13 +115,9 @@ export function Hero() {
           </motion.p>
 
           <motion.div
-            initial={prefersReducedMotion ? false : { y: 16, opacity: 0 }}
+            initial={prefersReducedMotion ? false : { y: 20, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
-            transition={{
-              duration: isDesktop ? 0.9 : 0.55,
-              delay: isDesktop ? 0.6 : 0.38,
-              ease: EASE_EDITORIAL,
-            }}
+            transition={{ duration: 0.9, delay: 0.6, ease: EASE_EDITORIAL }}
             className="flex flex-wrap items-center gap-4"
           >
             <a
@@ -178,43 +158,30 @@ export function Hero() {
 
         {/* Floating Vanilla Cream Matcha Visual Column */}
         <motion.div
-          style={enableParallax ? { y: imageParallaxY } : undefined}
-          className="relative mx-auto aspect-[3/4] w-full max-w-[520px] [perspective:1200px]"
+          style={prefersReducedMotion ? undefined : { y: imageParallaxY }}
+          className="relative mx-auto aspect-[3/4] w-full max-w-[520px] will-change-transform [perspective:1200px]"
         >
           <motion.div
-            className="absolute inset-[12%] rounded-full bg-[radial-gradient(circle,oklch(0.8_0.1_135/0.5),transparent_70%)] md:blur-2xl"
-            animate={
-              !prefersReducedMotion && isDesktop
-                ? { scale: [1, 1.08, 1] }
-                : undefined
-            }
+            className="absolute inset-[8%] rounded-full bg-[radial-gradient(circle,oklch(0.8_0.1_135/0.5),transparent_70%)] will-change-transform"
+            animate={prefersReducedMotion ? undefined : { scale: [1, 1.08, 1] }}
             transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
           />
 
           <motion.div
-            style={enableTilt ? { rotateX, rotateY } : undefined}
-            initial={
+            style={
               prefersReducedMotion
-                ? false
-                : isDesktop
-                  ? { scale: 0.85, y: 60 }
-                  : { scale: 0.95, y: 24 }
+                ? undefined
+                : { rotateX, rotateY }
             }
+            initial={prefersReducedMotion ? false : { scale: 0.85, y: 60 }}
             animate={{ scale: 1, y: 0 }}
-            transition={{
-              duration: isDesktop ? 1.4 : 0.7,
-              ease: EASE_EDITORIAL,
-            }}
-            className="relative size-full [transform-style:preserve-3d]"
+            transition={{ duration: 1.4, ease: EASE_EDITORIAL }}
+            className="relative size-full will-change-transform [transform-style:preserve-3d]"
           >
             <motion.div
-              animate={
-                !prefersReducedMotion && isDesktop
-                  ? { y: [0, -16, 0] }
-                  : undefined
-              }
+              animate={prefersReducedMotion ? undefined : { y: [0, -16, 0] }}
               transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
-              className="relative size-full overflow-hidden rounded-[3rem] shadow-2xl ring-1 ring-white/40 md:shadow-[0_60px_120px_-40px_oklch(0.3_0.05_60/0.55)]"
+              className="relative size-full overflow-hidden rounded-[3rem] shadow-2xl ring-1 ring-white/40 will-change-transform md:shadow-[0_60px_120px_-40px_oklch(0.3_0.05_60/0.55)]"
             >
               <Image
                 src="/images/vanilla-cream-matcha.jpg"
@@ -224,26 +191,20 @@ export function Hero() {
                 sizes="(max-width: 1024px) 90vw, 520px"
                 className="size-full scale-110 object-cover"
               />
-              {enableTilt && (
-                <motion.div
-                  style={{ left: sheenLeft }}
-                  className="pointer-events-none absolute top-0 h-full w-1/2 -translate-x-1/2 bg-[linear-gradient(105deg,transparent,oklch(1_0_0/0.35),transparent)]"
-                />
-              )}
+              <motion.div
+                style={prefersReducedMotion ? { left: "50%" } : { left: sheenLeft }}
+                className="pointer-events-none absolute top-0 h-full w-1/2 -translate-x-1/2 bg-[linear-gradient(105deg,transparent,oklch(1_0_0/0.35),transparent)]"
+              />
             </motion.div>
           </motion.div>
 
           <motion.div
             initial={
-              prefersReducedMotion ? false : { scale: 0.75, rotate: -16 }
+              prefersReducedMotion ? false : { scale: 0.6, rotate: -20 }
             }
             animate={{ scale: 1, rotate: -8 }}
-            transition={{
-              duration: isDesktop ? 1 : 0.6,
-              delay: isDesktop ? 0.9 : 0.4,
-              ease: EASE_EDITORIAL,
-            }}
-            className="absolute top-[6%] -left-1 grid size-24 place-items-center rounded-full bg-primary text-center text-primary-foreground shadow-xl md:-left-8 md:size-32 md:shadow-2xl"
+            transition={{ duration: 1, delay: 0.9, ease: EASE_EDITORIAL }}
+            className="absolute top-[6%] -left-1 grid size-24 place-items-center rounded-full bg-primary text-center text-primary-foreground shadow-2xl md:-left-8 md:size-32"
           >
             <span className="font-serif text-sm leading-tight italic">
               Vanilla
@@ -269,3 +230,4 @@ export function Hero() {
     </section>
   );
 }
+
